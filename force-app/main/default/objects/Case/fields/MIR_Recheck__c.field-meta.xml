@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>MIR_Recheck__c</fullName><label>MIR Recheck</label><description>Touched when a product question arrives after the Case was Submitted, so the routing flow runs again.</description><required>false</required><type>DateTime</type></CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata"><label>MIR Demo Access</label><hasActivationRequired>false</hasActivationRequired>
+<classAccesses><apexClass>MIRAssignmentRunner</apexClass><enabled>true</enabled></classAccesses>
+<classAccesses><apexClass>MIRRoutingEngine</apexClass><enabled>true</enabled></classAccesses>
+<fieldPermissions><editable>true</editable><field>Case.MIR_Inquiry_Type__c</field><readable>true</readable></fieldPermissions>
+<fieldPermissions><editable>true</editable><field>Case.MIR_Therapeutic_Area__c</field><readable>true</readable></fieldPermissions>
+<fieldPermissions><editable>true</editable><field>Case.MIR_Method__c</field><readable>true</readable></fieldPermissions>
+<fieldPermissions><editable>true</editable><field>Case.MIR_Product__c</field><readable>true</readable></fieldPermissions><fieldPermissions><editable>true</editable><field>Case.MIR_Routed_At__c</field><readable>true</readable></fieldPermissions>
+</PermissionSet>

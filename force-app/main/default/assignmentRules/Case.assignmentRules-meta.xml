@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssignmentRules xmlns="http://soap.sforce.com/2006/04/metadata"><assignmentRule><fullName>MIR_Medical_Inquiry_Routing</fullName><active>false</active>
+<ruleEntry><assignedTo>MIR_Safety_Quality</assignedTo><assignedToType>Queue</assignedToType><criteriaItems><field>Case.MIR_Inquiry_Type__c</field><operation>equals</operation><value>Adverse Event,Product Quality Complaint</value></criteriaItems></ruleEntry>
+<ruleEntry><assignedTo>MIR_Oncology</assignedTo><assignedToType>Queue</assignedToType><criteriaItems><field>Case.MIR_Therapeutic_Area__c</field><operation>equals</operation><value>Oncology</value></criteriaItems></ruleEntry>
+<ruleEntry><assignedTo>MIR_Immunology</assignedTo><assignedToType>Queue</assignedToType><criteriaItems><field>Case.MIR_Therapeutic_Area__c</field><operation>equals</operation><value>Immunology</value></criteriaItems></ruleEntry>
+<ruleEntry><assignedTo>MIR_Cardiology</assignedTo><assignedToType>Queue</assignedToType><criteriaItems><field>Case.MIR_Therapeutic_Area__c</field><operation>equals</operation><value>Cardiology</value></criteriaItems></ruleEntry>
+<ruleEntry><assignedTo>MIR_General</assignedTo><assignedToType>Queue</assignedToType></ruleEntry>
+</assignmentRule></AssignmentRules>

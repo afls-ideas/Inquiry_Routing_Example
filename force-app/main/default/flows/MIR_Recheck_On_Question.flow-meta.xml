@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <decisions>
+        <name>Case_Needs_Routing</name>
+        <label>Case submitted and not yet routed to an area?</label>
+        <locationX>50</locationX>
+        <locationY>300</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Needs</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Case.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue><stringValue>Submitted</stringValue></rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case.MIR_Therapeutic_Area__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue><booleanValue>true</booleanValue></rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case.MIR_Therapeutic_Area__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue><stringValue>General</stringValue></rightValue>
+            </conditions>
+            <connector><targetReference>Touch_Case</targetReference></connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>A product question that arrives after the Case was Submitted touches the Case so MIR_Route_Submitted_Inquiry runs again with the product.</description>
+    <environments>Default</environments>
+    <interviewLabel>MIR Recheck On Question {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>MIR Recheck On Question</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Case</name>
+        <label>Get Case</label>
+        <locationX>50</locationX>
+        <locationY>180</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector><targetReference>Case_Needs_Routing</targetReference></connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value><elementReference>$Record.CaseId</elementReference></value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Touch_Case</name>
+        <label>Touch Case to re-run routing</label>
+        <locationX>50</locationX>
+        <locationY>420</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value><elementReference>$Record.CaseId</elementReference></value>
+        </filters>
+        <inputAssignments>
+            <field>MIR_Recheck__c</field>
+            <value><elementReference>$Flow.CurrentDateTime</elementReference></value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Get_Case</targetReference></connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ProductReferenceRecordId</field>
+            <operator>IsNull</operator>
+            <value><booleanValue>false</booleanValue></value>
+        </filters>
+        <object>InquiryQuestion</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

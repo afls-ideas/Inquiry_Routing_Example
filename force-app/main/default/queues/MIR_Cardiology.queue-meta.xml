@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata"><name>MI Cardiology Team</name><doesSendEmailToMembers>false</doesSendEmailToMembers><queueRoutingConfig>MIR_Medical_Routing</queueRoutingConfig><queueSobject><sobjectType>Case</sobjectType></queueSobject></Queue>
